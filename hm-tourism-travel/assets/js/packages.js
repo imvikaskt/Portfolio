@@ -1,5 +1,9 @@
+/* Companies shown in the cab section. Add only companies you really work with:
+   const CLIENTS = ["HCL", "Wipro", "Next company"]; */
+const CLIENTS = ["HCL", "Wipro"];
+
 /* All packages live here. Edit, add or remove an entry and the home page updates itself.
-   img = file name in assets/img without .jpg, plan = one line for each day.
+   img = file name in assets/img without .webp, plan = one line for each day.
    Add price:"₹6,999" to an entry to show a price on its card. */
 const PACKAGES = [
   {region:"Himachal", title:"Kasol and Kheerganga", nights:2, days:3, img:"kasol", route:"Kasol, Manikaran, Kheerganga",

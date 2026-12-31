@@ -9,8 +9,8 @@
 html{scroll-padding-top:5.5rem}
 body{color-scheme:light;font-family:var(--bs-body-font-family);line-height:1.6;overflow-x:clip}
 h1,h2,h3,h4,.h3{font-family:"Barlow Semi Condensed","Barlow",sans-serif;font-weight:700;color:var(--ink);line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:.75rem}
+h1,.title{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,3.8vw,3.2rem);margin-bottom:.75rem}
 h3{font-size:1.4rem}
 .section{padding-block:var(--gap-section)}
 .lead{font-size:1.15rem;text-wrap:pretty;max-width:36rem;color:var(--body)}
@@ -36,13 +36,7 @@ h3{font-size:1.4rem}
 .site-nav .nav-link:hover,.site-nav .nav-link.active{color:var(--red)}
 .navbar-toggler{min-width:48px;min-height:44px;border-color:var(--line)}
 
-/* Hero */
-.hero{background:var(--mist);padding-block:clamp(2.25rem,5vw,4rem) 7.5rem}
-.hero .lead{margin:1.25rem 0 1.75rem}
-.shield{width:100%;max-width:560px;height:auto;display:block;margin-inline:auto}
-.shield a{text-decoration:none}.shield a:focus-visible{outline:none}
-.shield a:focus-visible .edge{stroke:var(--ink);stroke-width:6}
-.shield text{font:700 30px "Barlow Semi Condensed",sans-serif;fill:#fff}
+/* Trip planner */
 .planner{background:#fff;border-radius:.6rem;padding:1.5rem;margin-top:-5rem;position:relative;box-shadow:0 18px 40px -18px rgba(60,20,22,.28)}
 
 /* Included */
@@ -54,7 +48,7 @@ h3{font-size:1.4rem}
 .inc-list span{font-size:.98rem;line-height:1.45;display:block}
 
 /* Destinations */
-.dest-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:270px 270px}
+.dest-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:310px 310px}
 .dest{position:relative;overflow:hidden;border-radius:.6rem;color:#fff;text-decoration:none;display:flex;align-items:flex-end;background:var(--ink)}
 .dest.a{grid-column:span 2;grid-row:span 2}.dest.b{grid-column:span 2}
 .dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -90,8 +84,6 @@ h3{font-size:1.4rem}
 .cabs h2,.cabs h3{color:#fff}
 .cabs .lead{color:#d9dfdd}
 .cabs .photo{border-radius:.6rem;width:100%;height:100%;min-height:320px;object-fit:cover}
-.clients{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0;padding:0;list-style:none}
-.clients li{border:1px solid #6b5f61;border-radius:.4rem;padding:.55rem 1.1rem;color:#fff;font:600 1.15rem/1.2 "Barlow Semi Condensed",sans-serif}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem;margin:3.5rem 0 0;padding:0;list-style:none}
 .svc li{display:flex;gap:1rem}
 .svc i{font-size:1.6rem;line-height:1.1;color:#ff5a61}
@@ -100,11 +92,17 @@ h3{font-size:1.4rem}
 .india{margin-top:3.5rem;padding-top:2rem;border-top:1px solid #4a4042;display:flex;gap:1.25rem 2.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .india p{margin:0;max-width:44rem;color:#fff;font-size:1.1rem}
 
-/* Fleet */
-.fleet img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.6rem}
-.fleet h3{margin:1rem 0 .15rem}
-.fleet .seat{color:var(--red);font-weight:600;margin-bottom:.3rem}
-.fleet p{margin:0;line-height:1.5}
+/* Fleet: all vehicles stand on one road and share one scale. Column widths follow vehicle length */
+.fleet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:208fr 242fr 320fr 560fr;gap:0 1.5rem}
+.fleet li{display:flex;flex-direction:column}
+.veh{position:relative;flex:1;display:flex;align-items:flex-end;padding-bottom:5px}
+.veh::after{content:"";position:absolute;left:-.8rem;right:-.8rem;bottom:0;height:5px;background:var(--ink)}
+.fleet li:first-child .veh::after{left:0}.fleet li:last-child .veh::after{right:0}
+.veh svg{display:block;width:100%;height:auto;transition:transform .7s var(--ease)}
+.info{padding-top:1.35rem}
+.info h3{margin-bottom:.35rem}.info p{margin:0 0 .35rem;line-height:1.45}
+.seat{color:var(--ink)}.seat strong{color:var(--red);font:700 1.7rem/1 "Barlow Semi Condensed",sans-serif;margin-right:.2rem}
+.book{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 
 /* Styles of trip */
 .ways{background:var(--mist)}
@@ -120,7 +118,6 @@ h3{font-size:1.4rem}
 .steps p{margin:0}
 
 /* Enquiry, FAQ */
-.enquiry{background:var(--blush)}
 .form-box{background:#fff;border-radius:.6rem;padding:clamp(1.25rem,3vw,2.25rem)}
 .contact-list{list-style:none;padding:0;margin:1.75rem 0 0}
 .contact-list li{display:flex;gap:1rem;padding:.9rem 0;border-top:1px solid #efd5d3}
@@ -150,7 +147,6 @@ h3{font-size:1.4rem}
   .dest-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:320px 230px 230px}
   .dest.b{grid-column:span 2}
   .inc-list,.steps,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shield{max-width:440px}
   .site-nav .navbar-collapse{padding-block:.75rem 1rem}
 }
 @media(max-width:575.98px){
@@ -172,25 +168,7 @@ h3{font-size:1.4rem}
 html{scroll-behavior:smooth}
 .progress-line{position:fixed;inset:0 0 auto;height:3px;background:var(--red);z-index:1050;transform:scaleX(0);transform-origin:left;pointer-events:none}
 
-/* Hero: the shield locks together, then stays still */
-@keyframes from-tl{from{transform:translate(-70px,-60px);opacity:0}}
-@keyframes from-tr{from{transform:translate(70px,-60px);opacity:0}}
-@keyframes from-bl{from{transform:translate(-70px,70px);opacity:0}}
-@keyframes from-br{from{transform:translate(70px,70px);opacity:0}}
-@keyframes from-l{from{transform:translateX(-60px);opacity:0}}
-@keyframes from-r{from{transform:translateX(60px);opacity:0}}
 @keyframes rise{from{transform:translateY(26px);opacity:0}}
-.shield{overflow:visible}
-.shield .tl{animation:from-tl .9s .35s var(--ease) backwards}
-.shield .tr{animation:from-tr .9s .35s var(--ease) backwards}
-.shield .bl{animation:from-bl .9s .5s var(--ease) backwards}
-.shield .br{animation:from-br .9s .5s var(--ease) backwards}
-.shield .hl{animation:from-l .9s .1s var(--ease) backwards}
-.shield .hr{animation:from-r .9s .1s var(--ease) backwards}
-.shield a{transition:transform .5s var(--ease)}
-.shield image{transition:transform .9s var(--ease);transform-box:fill-box;transform-origin:center}
-.hero h1,.hero .lead,.hero .btns{animation:rise .8s var(--ease) backwards}
-.hero .lead{animation-delay:.12s}.hero .btns{animation-delay:.24s}
 
 /* Sections appear once while scrolling. main.js adds .wait and then .seen */
 .wait{opacity:0;transform:translateY(30px)}
@@ -224,15 +202,10 @@ html{scroll-behavior:smooth}
 .pack .pic{overflow:hidden}
 .pack .pic img{transition:scale .9s var(--ease)}
 .pack .nights{transition:padding var(--t) var(--ease)}
-.fleet .col-lg-3>div{overflow:hidden;border-radius:.6rem}
-.fleet img{transition:transform .7s var(--ease);display:block}
 .svc i,.way i,.inc-list i{transition:transform var(--t) var(--ease)}
-.clients li{transition:background-color var(--t),color var(--t)}
 .contact-list i{transition:transform var(--t) var(--ease)}
 
 @media(hover:hover){
-  .shield .hl:hover{transform:translateX(-7px)}.shield .hr:hover{transform:translateX(7px)}
-  .shield a:hover image{transform:scale(1.07)}
   .site-nav .nav-link:hover::after{transform:scaleX(1)}
   .btn-red:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(173,15,22,.75)}
   .btn-line:hover{transform:translateY(-2px)}
@@ -243,9 +216,7 @@ html{scroll-behavior:smooth}
   .pack:hover{transform:translateY(-6px);box-shadow:0 22px 36px -22px rgba(90,25,28,.5)}
   .pack:hover .pic img{scale:1.07}
   .pack:hover .nights{padding-right:1.5rem}
-  .fleet .col-lg-3:hover img{transform:scale(1.06) translateX(2%)}
   .svc li:hover i,.inc-list li:hover i,.way:hover i,.contact-list li:hover i{transform:translateY(-4px) scale(1.12)}
-  .clients li:hover{background:#fff;color:var(--ink)}
 }
 
 /* Photos drift a little inside their frame while the page scrolls (browsers that support it) */
@@ -289,3 +260,143 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:991.98px){.topbar .social a{width:44px;height:44px}.topbar .social{gap:0}}
 @media(max-width:575.98px){.topbar .social a{width:38px}}
+
+/* ---------- Hero slider ----------
+   One slide = one .slide in index.html plus one button in .tabs. --stay is the time each slide stays. */
+.hero{--stay:6.5s;position:relative;background:var(--ink);color:#fff;margin-top:-68px;height:min(94vh,900px);height:min(94svh,900px);min-height:680px;overflow:hidden}
+.slide{position:absolute;inset:0;visibility:hidden;z-index:0}
+.slide.was{visibility:visible;z-index:1}
+.slide.on{visibility:visible;z-index:2}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,11,12,.82),rgba(20,11,12,.5) 42%,rgba(20,11,12,0) 74%),linear-gradient(0deg,rgba(20,11,12,.75),rgba(20,11,12,0) 38%),linear-gradient(180deg,rgba(20,11,12,.6),rgba(20,11,12,0) 22%)}
+.slide .container{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:60px;padding-bottom:190px}
+.slide h1,.slide .title{color:#fff;max-width:13em;margin:0;line-height:1;text-wrap:balance}
+.slide .title{font-family:"Barlow Semi Condensed","Barlow",sans-serif;font-weight:700;letter-spacing:-.01em}
+.slide .lead{color:#f3efee;margin:1.35rem 0 2rem;max-width:34rem;font-size:1.2rem}
+.btn-glass{--bs-btn-color:#fff;--bs-btn-border-color:rgba(255,255,255,.75);--bs-btn-bg:rgba(20,11,12,.3);--bs-btn-hover-color:var(--ink);--bs-btn-hover-bg:#fff;--bs-btn-hover-border-color:#fff;--bs-btn-active-color:var(--ink);--bs-btn-active-bg:#fff}
+/* A new slide opens from the centre line, like the two halves of the HM shield */
+@keyframes open-mid{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+@keyframes push-in{from{transform:scale(1.12)}to{transform:none}}
+.hero.live .slide.on{animation:open-mid 1.1s cubic-bezier(.7,0,.2,1) backwards}
+.slide.on img{animation:push-in 8s cubic-bezier(.2,.6,.3,1) backwards}
+.slide.on h1,.slide.on .title,.slide.on .lead,.slide.on .btns{animation:rise .8s .15s var(--ease) backwards}
+.hero.live .slide.on .title,.hero.live .slide.on h1{animation-delay:.55s}
+.slide.on .lead{animation-delay:.27s}.hero.live .slide.on .lead{animation-delay:.67s}
+.slide.on .btns{animation-delay:.39s}.hero.live .slide.on .btns{animation-delay:.79s}
+.hero-nav{position:absolute;left:0;right:0;bottom:100px;z-index:3}
+.hero-nav .container{display:flex;align-items:flex-end;gap:2rem}
+.tabs{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.tabs button{background:none;border:0;color:#fff;text-align:left;padding:.4rem 0 .4rem;min-height:44px;font:600 1.1rem/1.2 "Barlow Semi Condensed",sans-serif}
+.tabs button>span{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.4);margin-bottom:.65rem;overflow:hidden}
+.tabs button>span i{display:block;height:100%;background:#ff3d45;transform:scaleX(0);transform-origin:left}
+.tabs button[aria-current=true] i{transform:none;animation:fill var(--stay) linear}
+@keyframes fill{from{transform:scaleX(0)}}
+.hero.paused .tabs i,.hero.hold .tabs i{animation-play-state:paused!important}
+.arrows{display:flex;gap:.5rem}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(20,11,12,.3);color:#fff;display:grid;place-items:center;font-size:1.15rem;transition:background-color var(--t),color var(--t)}
+.hero :focus-visible,.enquiry .contact-list :focus-visible{outline-color:#fff}
+
+/* Header sits on the photo until the page is scrolled */
+.site-nav{min-height:68px;transition:background-color var(--t),box-shadow var(--t),border-color var(--t)}
+.site-nav:not(.stuck):not(:has(.collapse.show,.collapsing)){background:transparent;border-color:transparent}
+.site-nav:not(.stuck):not(:has(.collapse.show,.collapsing)) :is(.brand,.navbar-toggler,.nav-link){color:#fff}
+.site-nav:not(.stuck):not(:has(.collapse.show,.collapsing)) .navbar-toggler{border-color:rgba(255,255,255,.7)}
+
+/* Destination arrow */
+.dest .go{position:absolute;z-index:1;right:1.35rem;top:1.35rem;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-size:1.2rem;transition:transform var(--t) var(--ease),background-color var(--t),color var(--t)}
+
+/* Enquiry on a full photo */
+.enquiry{position:relative;color:#f3efee;background:linear-gradient(90deg,rgba(20,11,12,.86),rgba(20,11,12,.55)),url(../img/slide-lake.webp) center/cover}
+.enquiry h2,.enquiry .contact-list strong,.enquiry .contact-list a{color:#fff}
+.enquiry .lead{color:#f3efee}
+.enquiry .contact-list li{border-color:rgba(255,255,255,.28)}
+.enquiry .contact-list i{color:#ff6a70}
+.form-box{color:var(--body);box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+
+@media(hover:hover){.arrows button:hover{background:#fff;color:var(--ink)}.dest:hover .go{transform:translate(4px,-4px);background:var(--red);color:#fff}}
+@media(max-width:991.98px){.dest-grid{grid-template-rows:340px 250px 250px}}
+@media(max-width:767.98px){
+  .hero{min-height:660px;height:min(92svh,800px)}
+  .slide::after{background:linear-gradient(0deg,rgba(20,11,12,.94),rgba(20,11,12,.68) 52%,rgba(20,11,12,.42) 74%,rgba(20,11,12,.12) 90%,rgba(20,11,12,.5))}
+  .slide .container{justify-content:flex-end;padding-bottom:178px}
+  .slide .lead{font-size:1.08rem;margin:1rem 0 1.35rem}
+  .hero .btns{gap:.75rem!important;width:100%}
+  .hero-nav{bottom:94px}.hero-nav .container{align-items:center;gap:1rem}
+  .tabs{gap:.4rem}.tabs button{font-size:0;padding:20px 0}.tabs button>span{margin:0}
+  .arrows .prev,.arrows .next{display:none}.arrows button{width:44px;height:44px}
+  .dest .go{width:38px;height:38px;right:.8rem;top:.8rem;font-size:1rem}
+}
+@media(max-width:575.98px){.dest-grid{grid-template-rows:300px 230px 230px}}
+
+/* Share */
+.share{margin-top:1.75rem}.share h3{margin-bottom:.8rem}
+.foot .share .social{margin-top:0;flex-wrap:wrap}
+.share button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#3a3133;color:#fff;font-size:1.35rem;transition:background-color var(--t)}
+.share button:hover{background:var(--red)}.foot .social .x:hover{background:#000}
+#copyNote{margin:.5rem 0 0;min-height:1.6em;overflow-wrap:anywhere}
+
+/* ---------- Large screens, tablets, phones ---------- */
+::selection{background:var(--red);color:#fff}
+@media(min-width:1400px){.container{max-width:1300px}}
+@media(max-width:767.98px){
+  /* packages: swipe sideways in place of a very long page */
+  #packGrid{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--red) #f3dcda;padding-bottom:1rem;--bs-gutter-x:1rem}
+  #packGrid>div{flex:0 0 86%;scroll-snap-align:center}
+  .packs .text-center{display:none}
+  .planner{padding:1.15rem}
+}
+@media(max-width:575.98px){
+  .form-box .btn{flex:1 1 11rem}
+}
+@media(max-height:560px) and (orientation:landscape){.hero{height:660px}}
+
+/* Call and WhatsApp buttons come in after the first scroll, so they never cover the slider controls */
+.float{transition:opacity var(--t),transform var(--t) var(--ease),visibility var(--t)}
+.float.away{opacity:0;visibility:hidden;transform:translateY(20px)}
+
+/* The planner box sits on top of the slider's lower edge */
+.hero{isolation:isolate}
+.planner{z-index:5}
+
+/* The planner overlaps the slider and always stays above it */
+.hero{isolation:isolate;z-index:0}
+.planner{z-index:5}
+
+/* Companies and sectors */
+.trust{margin-top:3.5rem;background:#fff;color:var(--body);border-radius:.6rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.trust>div{padding:clamp(1.25rem,2.6vw,2.25rem)}
+.cabs .trust h3{color:var(--ink);font-size:1.3rem;margin-bottom:1.2rem}
+.trust ul{list-style:none;margin:0;padding:0}
+.who{border-right:1px solid var(--line)}
+.who ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem}
+.who li{background:var(--mist);border-radius:.4rem;min-height:112px;display:grid;place-items:center;text-align:center;padding:.5rem .75rem;color:var(--ink);font:700 clamp(1.7rem,2.6vw,2.4rem)/1.05 "Barlow Semi Condensed",sans-serif;transition:background-color var(--t),color var(--t)}
+.fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.5rem}
+.fields li{display:flex;align-items:center;gap:.8rem;min-height:2.5rem;color:var(--ink);font-weight:500;line-height:1.3}
+.fields i{color:var(--red);font-size:1.3rem;line-height:1}
+@media(hover:hover){.who li:hover{background:var(--red);color:#fff}.fleet li:hover svg{transform:translateX(10px)}}
+@media(max-width:1199.98px){
+  .fleet{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2.5rem}
+  .veh::after,.fleet li:first-child .veh::after,.fleet li:last-child .veh::after{left:0;right:0}
+  .veh{min-height:150px;justify-content:center}
+  .veh svg{width:calc(var(--w)*1%)}
+  .sedan{--w:50}.suv{--w:57}.tempo{--w:72}.coach{--w:100}
+}
+@media(max-width:991.98px){.trust{grid-template-columns:minmax(0,1fr)}.who{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:575.98px){
+  .fleet{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+  .veh{min-height:0}
+  .info{padding-top:1rem}
+  .fields ul{gap:.35rem .75rem}.fields li{gap:.55rem;font-size:1rem}
+  .who ul{grid-template-columns:1fr 1fr}.who li{min-height:92px}
+}
+
+/* One straight road under all vehicles: picture row and text row are shared by the whole line */
+.fleet{grid-template-rows:auto auto}
+.fleet li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+#fleet{background:var(--mist)}
+.ways{background:#fff}
+.way{border-color:var(--line)}
+.cabs .photo{height:380px;min-height:0;object-position:50% 100%}
+.who{display:flex;flex-direction:column}.who ul{flex:1}
+@media(max-width:1199.98px){.fleet{grid-template-rows:none;row-gap:0}.info{padding-bottom:2.75rem}.fleet li:last-child .info{padding-bottom:0}}
+@media(max-width:575.98px){.cabs .photo{height:260px}}

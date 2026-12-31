@@ -13,7 +13,7 @@ const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 $$("[data-social]").forEach(a => { if (SOCIAL[a.dataset.social]) a.href = SOCIAL[a.dataset.social]; });
 
 /* ---------- Packages ---------- */
-const grid = $("#packGrid"), more = $("#packMore"), FIRST = matchMedia("(max-width:767px)").matches ? 6 : 9;
+const grid = $("#packGrid"), more = $("#packMore"), FIRST = matchMedia("(max-width:767px)").matches ? 99 : 9;
 let region = "All", open = false, moved = false;
 const length = p => p.nights ? `${p.nights} night${p.nights > 1 ? "s" : ""}, ${p.days} days` : "1 day";
 const incs = p => p.nights
@@ -24,12 +24,13 @@ function draw() {
   grid.innerHTML = (open ? all : all.slice(0, FIRST)).map((p, n) => {
     const i = PACKAGES.indexOf(p);
     return `<div class="col-md-6 col-lg-4"><article class="pack${moved ? " enter" : ""}" style="--d:${(n % FIRST) * .05}s">
-      <div class="pic"><img src="assets/img/${p.img}.jpg" alt="${p.title}, ${p.region}" loading="lazy" width="900" height="600"><span class="nights">${length(p)}</span></div>
+      <div class="pic"><img src="assets/img/${p.img}.webp" alt="${p.title}, ${p.region}" loading="lazy" width="900" height="600"><span class="nights">${length(p)}</span></div>
       <div class="txt"><h3>${p.title}</h3><p class="route">${p.route}</p>${p.price ? `<p class="mb-2"><strong>${p.price}</strong> per person</p>` : ""}
       <ul class="inc">${incs(p).map(([c, t]) => `<li><i class="bi ${c}" aria-hidden="true"></i>${t}</li>`).join("")}</ul>
       <div class="act"><button class="btn btn-line" data-plan="${i}" aria-label="Day plan for ${p.title}">Day plan</button><button class="btn btn-red" data-quote="${i}" aria-label="Get price for ${p.title}">Get price</button></div></div>
     </article></div>`;
   }).join("");
+  grid.scrollLeft = 0;
   more.hidden = open || all.length <= FIRST;
   more.textContent = `Show all ${all.length} packages`;
   $$("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.region === region));
@@ -69,7 +70,10 @@ $("#planQuote").addEventListener("click", () => {
   modalEl.addEventListener("hidden.bs.modal", () => quote(shown), {once: true});
   bootstrap.Modal.getInstance(modalEl).hide();
 });
-$$("[data-need]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toForm({travel_type: a.dataset.need}); }));
+$$("[data-need]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toForm({travel_type: a.dataset.need, message: a.dataset.note}); }));
+
+/* ---------- Company names come from CLIENTS in packages.js ---------- */
+$("#clients").replaceChildren(...CLIENTS.map(n => Object.assign(document.createElement("li"), {textContent: n})));
 
 $("#planner").addEventListener("submit", e => {
   e.preventDefault(); const p = e.target.elements;
@@ -100,15 +104,29 @@ $$(".nav-link", menu).forEach(a => a.addEventListener("click", () => { if (menu.
 $("#year").textContent = new Date().getFullYear();
 draw();
 
+/* ---------- Share buttons, and package data for search engines ---------- */
+const here = location.href.split("#")[0];
+$$("[data-share]").forEach(a => a.href = a.dataset.share + encodeURIComponent(here));
+$("#copyLink").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(here); $("#copyNote").textContent = "Link copied"; } catch { $("#copyNote").textContent = here; }
+});
+const ld = document.createElement("script"); ld.type = "application/ld+json";
+ld.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", name: "Tour packages", itemListElement: PACKAGES.map((p, i) => ({
+  "@type": "ListItem", position: i + 1, item: {"@type": "TouristTrip", name: `${p.title} tour package`, description: `${length(p)}: ${p.route}`,
+    provider: {"@type": "TravelAgency", name: "HM Tourism & Travel"}}}))});
+document.head.append(ld);
+
 /* ---------- Motion ---------- */
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const nav = $(".site-nav"), bar = $("#progress"), route = $("#route"), stepEls = $$(".steps li"), root = document.documentElement;
 const links = $$("#menu .nav-link").map(a => [a, $(a.getAttribute("href"))]);
+const floatBox = $(".float");
 let queued = false;
 function onScroll() {
   queued = false;
   const y = scrollY, vh = innerHeight;
   nav.classList.toggle("stuck", y > 45);
+  floatBox.classList.toggle("away", y < vh * .35);
   bar.style.transform = `scaleX(${y / Math.max(1, root.scrollHeight - vh)})`;
   let now = null;
   links.forEach(([a, s]) => { if (s.getBoundingClientRect().top < vh * .4) now = a; });
@@ -122,6 +140,41 @@ function onScroll() {
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
 addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); onScroll();
+
+/* ---------- Hero slider ----------
+   The red line under the active name is the timer: when its CSS animation ends, the next slide comes.
+   So pausing the line pauses the slider, and with reduced motion on nothing moves by itself. */
+const hero = $("#hero"), slides = $$(".slide", hero), tabs = $$(".tabs button", hero), stop = $(".stop", hero);
+let at = 0, tidy = 0;
+function show(i) {
+  i = (i + slides.length) % slides.length;
+  if (i === at) return;
+  clearTimeout(tidy);
+  hero.classList.add("live");
+  slides.forEach((s, n) => { s.classList.toggle("was", n === at); s.classList.toggle("on", n === i); s.inert = n !== i; });
+  tabs.forEach((t, n) => n === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+  at = i;
+  tidy = setTimeout(() => slides.forEach(s => s.classList.remove("was")), 1300);
+}
+tabs.forEach((t, i) => { t.addEventListener("click", () => show(i)); $("i", t).addEventListener("animationend", () => show(at + 1)); });
+$(".prev", hero).addEventListener("click", () => show(at - 1));
+$(".next", hero).addEventListener("click", () => show(at + 1));
+stop.addEventListener("click", () => {
+  const off = hero.classList.toggle("paused");
+  stop.setAttribute("aria-label", off ? "Play slider" : "Pause slider");
+  $("i", stop).className = `bi bi-${off ? "play" : "pause"}-fill`;
+});
+stop.hidden = calm;
+const hold = on => () => hero.classList.toggle("hold", on);
+$$(".slide .btns", hero).forEach(b => { b.addEventListener("pointerenter", hold(true)); b.addEventListener("pointerleave", hold(false)); b.addEventListener("focusin", hold(true)); b.addEventListener("focusout", hold(false)); });
+hero.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+let x0 = null, y0 = 0;
+hero.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+hero.addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+}, {passive: true});
 
 /* Only blocks below the first screen are hidden, and only when the browser can reveal them again */
 if (!calm && "IntersectionObserver" in window) {
@@ -139,7 +192,8 @@ if (!calm && "IntersectionObserver" in window) {
     /* a fully clipped photo never counts as visible, so its column is watched instead */
     if (pic) { el.parentElement.pic = el; eye.observe(el.parentElement); } else eye.observe(el);
   });
-  add(".inc-list li, .head, .dest, #packGrid > div, .cabs .align-self-center, .svc li, .india, .fleet > div, .way, .steps li, .contact-list li, .form-box, .accordion-item");
+  if (innerWidth > 767) add("#packGrid > div");
+  add(".inc-list li, .head, .dest, .cabs .align-self-center, .trust, .svc li, .india, .fleet li, .way, .steps li, .contact-list li, .form-box, .accordion-item");
   add(".cabs .photo, .ways .photo", true);
 }
 }

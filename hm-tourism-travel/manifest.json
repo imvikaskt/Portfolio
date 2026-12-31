@@ -1,0 +1,12 @@
+{
+  "name": "HM Tourism & Travel",
+  "short_name": "HM Travel",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#1d1819",
+  "icons": [
+    {"src": "assets/img/icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
